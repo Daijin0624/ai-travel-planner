@@ -1,4 +1,4 @@
-# AI 旅行规划师
+# Web 版AI 旅行规划师
 
 基于阿里云通义千问大模型的智能旅行规划助手，支持语音输入和地图展示。
 
@@ -36,13 +36,13 @@
 
 ## 快速开始
 
-### 方式一：使用 Docker（推荐）
+### 方式一：使用 Docker
 
 1. 安装 Docker 和 Docker Compose
 
 2. 克隆项目
 ```bash
-git clone https://github.com/你的用户名/ai-travel-planner.git
+git clone https://github.com/daijin0624/ai-travel-planner.git
 cd ai-travel-planner
 ```
 
@@ -54,14 +54,14 @@ docker-compose up -d
 4. 访问应用
 打开浏览器访问 http://localhost:5000
 
-### 方式二：直接使用 Docker 镜像
+### 方式二：使用 Docker 镜像
 
 ```bash
 # 拉取镜像
-docker pull 你的用户名/ai-travel-planner:latest
+docker pull daijin0624/ai-travel-planner:latest
 
 # 运行容器
-docker run -d -p 5000:5000 -v $(pwd)/instance:/app/instance --name ai-travel-planner 你的用户名/ai-travel-planner:latest
+docker run -d -p 5000:5000 -v $(pwd)/instance:/app/instance --name ai-travel-planner daijin0624/ai-travel-planner:latest
 
 # 访问应用
 # 打开浏览器访问 http://localhost:5000
@@ -71,7 +71,7 @@ docker run -d -p 5000:5000 -v $(pwd)/instance:/app/instance --name ai-travel-pla
 
 1. 克隆项目
 ```bash
-git clone https://github.com/你的用户名/ai-travel-planner.git
+git clone https://github.com/daijin0624/ai-travel-planner.git
 cd ai-travel-planner
 ```
 
@@ -231,45 +231,11 @@ docker build -t ai-travel-planner .
 
 ```bash
 docker login
-docker tag ai-travel-planner 你的用户名/ai-travel-planner:latest
-docker push 你的用户名/ai-travel-planner:latest
+docker tag ai-travel-planner daijin0624/ai-travel-planner:latest
+docker push daijin0624/ai-travel-planner:latest
 ```
-
-## 注意事项
-
-1. API密钥安全：不要将真实的API密钥提交到Git仓库
-2. 数据备份：定期备份 instance 目录下的数据库文件
-3. 生产部署：建议使用 Gunicorn + Nginx 部署
-4. HTTPS：生产环境建议启用HTTPS
-5. 配置文件：config.ini 文件已在 .gitignore 中排除，避免泄露敏感信息
-
-## 更新日志
-
-v1.1
-- 添加API配置测试功能
-- 优化错误提示信息
-- 增加超时和重试机制（60秒超时，失败后重试2次）
-- 动态加载高德地图API
-- 地图自动定位到旅行目的地
-- 增加首次使用配置引导
-
-v1.0
-- 初始版本发布
-- AI旅行计划生成功能
-- 用户认证系统
-- 语音输入支持
-- 地图展示功能
-- 预算管理功能
 
 ## 许可证
 
 本项目采用 MIT 许可证。详见 LICENSE 文件。
 
-## 贡献
-
-欢迎提交 Issue 和 Pull Request。
-
-## 联系方式
-
-项目地址：https://github.com/你的用户名/ai-travel-planner
-问题反馈：https://github.com/你的用户名/ai-travel-planner/issues
