@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}设置 - AI 旅行规划师{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <div class="container">
+        <h2>API 设置</h2>
+        <div class="settings-card">
+            <form id="settingsForm">
+                <div class="settings-section">
+                    <h3>阿里云通义千问 API <span style="color: red; font-size: 14px;">（必需）</span></h3>
+                    <div class="form-group">
+                        <label for="openaiApiKey">API Key <span style="color: red;">*</span></label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="openaiApiKey" name="openaiApiKey" 
+                                   placeholder="sk-..." required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('openaiApiKey')">
+                                <span id="openaiApiKey-icon">👁️</span>
+                            </button>
+                        </div>
+                        <small>从阿里云灵积平台获取：<a href="https://dashscope.console.aliyun.com/apiKey" target="_blank">点击获取</a></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="openaiApiBase">API Base URL</label>
+                        <input type="text" id="openaiApiBase" name="openaiApiBase" 
+                               value="https://dashscope.aliyuncs.com/compatible-mode/v1"
+                               readonly
+                               style="background-color: #f5f5f5;">
+                        <small>通义千问 API 地址（固定，无需修改）</small>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-secondary" onclick="testOpenAI()" id="testOpenAIBtn">
+                            🧪 测试通义千问连接
+                        </button>
+                        <span id="openaiTestResult" style="margin-left: 10px;"></span>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>科大讯飞语音识别 API <span style="color: #666; font-size: 14px;">（可选，用于语音输入）</span></h3>
+                    <div class="form-group">
+                        <label for="xfyunAppId">App ID</label>
+                        <input type="text" id="xfyunAppId" name="xfyunAppId" placeholder="例：12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="xfyunApiKey">API Key</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="xfyunApiKey" name="xfyunApiKey" placeholder="输入API Key">
+                            <button type="button" class="toggle-password" onclick="togglePassword('xfyunApiKey')">
+                                <span id="xfyunApiKey-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="xfyunApiSecret">API Secret</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="xfyunApiSecret" name="xfyunApiSecret" placeholder="输入API Secret">
+                            <button type="button" class="toggle-password" onclick="togglePassword('xfyunApiSecret')">
+                                <span id="xfyunApiSecret-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    <small style="display: block; margin-bottom: 10px;">用于语音输入功能（免费版每日500次调用）</small>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-secondary" onclick="testXunfei()" id="testXunfeiBtn">
+                            🧪 验证讯飞配置
+                        </button>
+                        <span id="xfyunTestResult" style="margin-left: 10px;"></span>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>高德地图 API</h3>
+                    <div class="form-group">
+                        <label for="amapApiKey">API Key</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="amapApiKey" name="amapApiKey">
+                            <button type="button" class="toggle-password" onclick="togglePassword('amapApiKey')">
+                                <span id="amapApiKey-icon">👁️</span>
+                            </button>
+                        </div>
+                        <small>用于地图显示和导航功能</small>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <button type="submit" class="btn btn-primary" style="font-size: 16px; padding: 12px 30px;">
+                        💾 保存所有设置
+                    </button>
+                    <p style="margin-top: 10px; color: #666; font-size: 14px;">
+                        💡 提示：保存后请刷新页面以确保设置生效
+                    </p>
+                </div>
+            </form>
+            
+            <div id="message" class="message"></div>
+            
+            <div class="settings-help">
+                <h3>📥 如何获取通义千问 API 密钥？</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>阿里云通义千问（必需）</h4>
+                    <ol>
+                        <li>访问 <a href="https://www.aliyun.com/" target="_blank">阿里云官网</a> 注册/登录（可用支付宝登录）</li>
+                        <li>访问 <a href="https://dashscope.aliyun.com/" target="_blank">模型服务灵积平台</a></li>
+                        <li>点击"开通 DashScope"开通服务</li>
+                        <li>进入 <a href="https://dashscope.console.aliyun.com/apiKey" target="_blank">API-KEY 管理</a></li>
+                        <li>点击"创建新的 API-KEY"</li>
+                        <li>复制生成的密钥（格式：<code>sk-...</code>）</li>
+                        <li><strong>⚠️ 密钥只显示一次，请立即保存！</strong></li>
+                    </ol>
+                    <p><small>🎁 新用户有 100万 tokens 免费额度，相当于可以生成 500+ 次旅行计划！</small></p>
+                    <p><small>💰 充值最低 ¥1 元，价格：¥0.002/千字，比 ChatGPT 便宜 90%</small></p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>科大讯飞 API（可选）</h4>
+                    <ol>
+                        <li>访问 <a href="https://console.xfyun.cn/" target="_blank">讯飞开放平台</a> 并注册/登录</li>
+                        <li>创建"语音听写"应用</li>
+                        <li>获取 App ID、API Key、API Secret</li>
+                    </ol>
+                    <p><small>💰 免费版每日 500 次调用</small></p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>高德地图 API（可选）</h4>
+                    <ol>
+                        <li>访问 <a href="https://console.amap.com/" target="_blank">高德开放平台</a> 并注册/登录</li>
+                        <li>创建 Web 服务应用</li>
+                        <li>获取 API Key</li>
+                    </ol>
+                    <p><small>💰 个人开发者免费版每日 100 万次调用</small></p>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// 切换密码显示/隐藏
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(inputId + '-icon');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = '🙈'; // 显示时改为遮眼
+    } else {
+        input.type = 'password';
+        icon.textContent = '👁️'; // 隐藏时显示眼睛
+    }
+}
+
+// 测试通义千问API
+async function testOpenAI() {
+    const apiKey = document.getElementById('openaiApiKey').value;
+    const resultSpan = document.getElementById('openaiTestResult');
+    const btn = document.getElementById('testOpenAIBtn');
+    
+    if (!apiKey) {
+        resultSpan.innerHTML = '<span style="color: red;">❌ 请先输入API Key</span>';
+        return;
+    }
+    
+    btn.disabled = true;
+    btn.textContent = '测试中...';
+    resultSpan.innerHTML = '<span style="color: #666;">⏳ 正在测试...</span>';
+    
+    try {
+        const response = await fetch('/api/settings/test', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                type: 'openai',
+                api_key: apiKey,
+                api_base: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            resultSpan.innerHTML = `<span style="color: green; font-weight: bold;">${data.message}</span>`;
+        } else {
+            resultSpan.innerHTML = `<span style="color: red;">❌ ${data.message}</span>`;
+        }
+    } catch (error) {
+        resultSpan.innerHTML = '<span style="color: red;">❌ 测试失败，请检查网络连接</span>';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '🧪 测试通义千问连接';
+    }
+}
+
+// 测试科大讯飞API
+async function testXunfei() {
+    const appId = document.getElementById('xfyunAppId').value;
+    const apiKey = document.getElementById('xfyunApiKey').value;
+    const apiSecret = document.getElementById('xfyunApiSecret').value;
+    const resultSpan = document.getElementById('xfyunTestResult');
+    const btn = document.getElementById('testXunfeiBtn');
+    
+    if (!appId || !apiKey || !apiSecret) {
+        resultSpan.innerHTML = '<span style="color: red;">❌ 请先输入完整的科大讯飞配置</span>';
+        return;
+    }
+    
+    btn.disabled = true;
+    btn.textContent = '验证中...';
+    resultSpan.innerHTML = '<span style="color: #666;">⏳ 正在验证...</span>';
+    
+    try {
+        const response = await fetch('/api/settings/test', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                type: 'xfyun',
+                app_id: appId,
+                api_key: apiKey,
+                api_secret: apiSecret
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            resultSpan.innerHTML = `<span style="color: green; font-weight: bold;">${data.message}</span>`;
+        } else {
+            resultSpan.innerHTML = `<span style="color: red;">❌ ${data.message}</span>`;
+        }
+    } catch (error) {
+        resultSpan.innerHTML = '<span style="color: red;">❌ 验证失败，请检查网络连接</span>';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '🧪 验证讯飞配置';
+    }
+}
+
+document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const openaiApiKey = document.getElementById('openaiApiKey').value;
+    
+    // 检查必需的通义千问API Key
+    if (!openaiApiKey) {
+        const messageDiv = document.getElementById('message');
+        messageDiv.className = 'message error';
+        messageDiv.textContent = '❌ 通义千问 API Key 是必需的，请先输入';
+        return;
+    }
+    
+    // 强制使用阿里云通义千问的API地址
+    const formData = {
+        openai_api_key: openaiApiKey,
+        openai_api_base: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+        xfyun_app_id: document.getElementById('xfyunAppId').value,
+        xfyun_api_key: document.getElementById('xfyunApiKey').value,
+        xfyun_api_secret: document.getElementById('xfyunApiSecret').value,
+        amap_api_key: document.getElementById('amapApiKey').value
+    };
+    
+    const messageDiv = document.getElementById('message');
+    messageDiv.className = 'message';
+    messageDiv.textContent = '⏳ 正在保存...';
+    
+    try {
+        const response = await fetch('/api/settings/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            messageDiv.className = 'message success';
+            messageDiv.textContent = '✅ API 设置已保存成功！现在可以生成旅行计划了';
+            
+            // 3秒后自动跳转到仪表板
+            setTimeout(() => {
+                messageDiv.textContent += ' (3秒后自动跳转到仪表板...)';
+            }, 1000);
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 3000);
+        } else {
+            messageDiv.className = 'message error';
+            messageDiv.textContent = '❌ ' + data.message;
+        }
+    } catch (error) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = '❌ 保存失败，请稍后重试';
+    }
+});
+
+// 加载当前设置
+async function loadSettings() {
+    try {
+        const response = await fetch('/api/settings/get');
+        const data = await response.json();
+        
+        if (data.success && data.settings) {
+            // 填充所有API设置到输入框
+            document.getElementById('openaiApiKey').value = data.settings.openai_api_key || '';
+            
+            // 强制使用阿里云通义千问的API地址，即使数据库中有旧值
+            let apiBase = data.settings.openai_api_base || 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+            // 如果是旧的OpenAI地址，自动更正为阿里云地址
+            if (apiBase.includes('api.openai.com')) {
+                apiBase = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+            }
+            document.getElementById('openaiApiBase').value = apiBase;
+            
+            document.getElementById('xfyunAppId').value = data.settings.xfyun_app_id || '';
+            document.getElementById('xfyunApiKey').value = data.settings.xfyun_api_key || '';
+            document.getElementById('xfyunApiSecret').value = data.settings.xfyun_api_secret || '';
+            document.getElementById('amapApiKey').value = data.settings.amap_api_key || '';
+        }
+    } catch (error) {
+        console.error('加载设置失败:', error);
+    }
+}
+
+loadSettings();
+</script>
+{% endblock %}
+

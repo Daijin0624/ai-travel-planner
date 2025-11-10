@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - AI 旅行规划师{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">智能规划你的完美旅行</h1>
+            <p class="hero-subtitle">通过 AI 技术，轻松规划个性化旅行路线</p>
+            <div class="hero-buttons">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">开始规划</a>
+                {% else %}
+                    <a href="{{ url_for('register_page') }}" class="btn btn-primary">免费注册</a>
+                    <a href="{{ url_for('login_page') }}" class="btn btn-secondary">登录</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">核心功能</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3>语音输入</h3>
+                <p>支持语音输入旅行需求，智能识别你的想法</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>智能规划</h3>
+                <p>AI 自动生成个性化旅行路线和详细建议</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>预算管理</h3>
+                <p>实时跟踪费用，智能分析预算使用情况</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>云端同步</h3>
+                <p>多设备同步，随时随地查看和修改行程</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2>准备好开始你的旅行了吗？</h2>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register_page') }}" class="btn btn-primary btn-lg">立即开始</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

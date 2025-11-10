@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}控制台 - AI 旅行规划师{% endblock %}
+
+{% block extra_css %}
+<!-- 高德地图API将通过JavaScript动态加载 -->
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>我的旅行计划</h2>
+            <button class="btn btn-primary" onclick="showCreatePlanModal()">+ 创建新计划</button>
+        </div>
+
+        <div id="plansList" class="plans-grid">
+            <!-- 计划列表将通过 JS 动态加载 -->
+        </div>
+    </div>
+</div>
+
+<!-- 创建计划模态框 -->
+<div id="createPlanModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>创建旅行计划</h3>
+            <span class="close" onclick="closeCreatePlanModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="createPlanForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="destination">目的地</label>
+                        <input type="text" id="destination" name="destination" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="days">天数</label>
+                        <input type="number" id="days" name="days" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">开始日期</label>
+                        <input type="date" id="startDate" name="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">结束日期</label>
+                        <input type="date" id="endDate" name="endDate">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">预算（元）</label>
+                        <input type="number" id="budget" name="budget" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelers">同行人数</label>
+                        <input type="number" id="travelers" name="travelers" min="1" value="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferences">旅行偏好</label>
+                    <textarea id="preferences" name="preferences" rows="3" placeholder="例如：喜欢美食和动漫，带孩子"></textarea>
+                    <div class="voice-input-group">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="startVoiceInput(event)">
+                            🎤 语音输入
+                        </button>
+                        <span id="voiceStatus"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block" id="submitPlanBtn">
+                        生成旅行计划
+                    </button>
+                </div>
+            </form>
+            <div id="createMessage" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 查看计划模态框 -->
+<div id="viewPlanModal" class="modal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h3 id="planTitle">旅行计划</h3>
+            <span class="close" onclick="closeViewPlanModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="plan-details">
+                <!-- 地图 -->
+                <div id="map" class="map-container"></div>
+                
+                <!-- 行程详情 -->
+                <div id="planContent" class="plan-content">
+                    <!-- 内容将通过 JS 动态加载 -->
+                </div>
+                
+                <!-- 费用管理 -->
+                <div class="expense-section">
+                    <h4>费用管理</h4>
+                    <div class="expense-summary" id="expenseSummary">
+                        <!-- 费用汇总 -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="showAddExpenseForm()">+ 添加费用</button>
+                    <div id="addExpenseForm" class="add-expense-form" style="display: none;">
+                        <form id="expenseForm">
+                            <input type="hidden" id="expensePlanId">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expenseCategory">类别</label>
+                                    <select id="expenseCategory" required>
+                                        <option value="交通">交通</option>
+                                        <option value="住宿">住宿</option>
+                                        <option value="餐饮">餐饮</option>
+                                        <option value="景点">景点</option>
+                                        <option value="购物">购物</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="expenseAmount">金额（元）</label>
+                                    <input type="number" id="expenseAmount" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDescription">描述</label>
+                                <input type="text" id="expenseDescription" placeholder="费用描述">
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDate">日期</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">添加</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddExpenseForm()">取消</button>
+                        </form>
+                    </div>
+                    <div id="expensesList" class="expenses-list">
+                        <!-- 费用列表 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+{% endblock %}
+
